@@ -1,0 +1,155 @@
+:root {
+    --primario:#0A3871;
+    --secundario:#177EFC;
+    --complemento:#C0D3ED;
+    --botonesEspeciales: #D9DFE7;
+    --backColor: #F9F9FD;
+    --claro: #ffffff;
+}
+* {
+    font-family: "Inter", sans-serif;
+    align-items: center;
+}
+body{
+    background-color:var(--backColor);
+}
+main{
+    display:inline-block;
+    background-color:var(--backColor);
+    display: block;
+    justify-content: center;
+}
+.header{
+    margin-top: 45px;
+    margin-left: 5px;
+}
+.portada{
+    display: flex inline-block;
+    justify-content: center;
+    text-align: center;
+    text-decoration: none;
+    color: var(--secundario);
+    text-transform: uppercase;
+    font-weight: bold;
+}
+.portada h1{
+    font-size: 3.5rem;
+    font-family: "Trebuchet MS", Verdana, sans-serif;
+}
+.botones{
+    font-family: "Inter", sans-serif;
+    display: flex;
+    justify-content: center;
+    padding: 1rem;
+    margin: 2rem;
+    font-size: 1rem;
+}
+.jugar,.agregar, .nuevo--juego{
+    width: 25%;
+    background-color:var(--primario);
+    color:var(--claro) ;
+    border-radius: 1.2rem;
+    padding: 1.4rem 1rem ;
+    margin: 1rem 2rem;
+    border:none;
+    text-transform: uppercase;
+    text-align: center;
+    font-weight: bold;
+    text-decoration: none;
+    -webkit-box-shadow: -8px 0px 57px -9px rgba(NaN,235,NaN,1);
+    -moz-box-shadow: -8px 0px 57px -9px rgba(NaN,235,NaN,1);
+    box-shadow: -8px 0px 57px -9px rgba(NaN,235,NaN,1);
+}
+.desistir{
+    width: 25%;
+    background-color:var(--botonesEspeciales);
+    color:var(--primario);
+    border-radius: 1.2rem;
+    padding: 1.4rem 1rem ;
+    margin: 1rem 2rem;
+    border: 1px solid var(--primario);
+    text-transform: uppercase;
+    text-align: center;
+    font-weight: bold;
+    text-decoration: none;
+    -webkit-box-shadow: -8px 0px 57px -9px rgba(NaN,235,NaN,1);
+    -moz-box-shadow: -8px 0px 57px -9px rgba(NaN,235,NaN,1);
+    box-shadow: -8px 0px 57px -9px rgba(NaN,235,NaN,1);
+}
+.jugar:hover, .agregar:hover, .nuevo--juego:hover, .desistir:hover{
+    background-color: var(--secundario);
+    resize: 1rem;
+    border: none;
+    cursor: pointer;
+    animation-delay: 2s;
+    transform: scale(1.1);
+}
+
+
+/*  ESTILO PAGINA JUGANDO*/
+
+.jugando{
+    display: block;
+}
+.abecedario{
+    margin: 2rem 2rem;
+    justify-content: center;
+    text-align: center;
+    text-decoration: none;
+}
+.letra{
+    text-align: center;
+    display: inline-block;
+    background-color: var(--claro);
+    font-weight: bold;
+    color: var(--primario);
+    border-radius: 2.2rem;
+    padding: 1.1rem;
+    border-color: var(--secundario);
+}
+.letra:hover{
+    background-color: var(--primario);
+    color: var(--botonesEspeciales);
+    animation-delay: 2s;
+    transform: scale(1.2);
+    border-color: var(--primario);
+    -webkit-box-shadow: -2px -1px 19px 3px rgba(2,57,105,1);
+-moz-box-shadow: -2px -1px 19px 3px rgba(2,57,105,1);
+box-shadow: -2px -1px 19px 3px rgba(2,57,105,1);
+}
+/*  ///////////////////////////////////////////////////////  */
+
+
+/*  ESTILO PAGINA JUGANDO*/
+
+.campo {
+    margin: 1rem;
+}
+.campo label{
+    color: var(--blanco);
+    font-weight: bold;
+    margin-bottom: 5rem;
+    display: block;
+}
+.campo textarea{
+    height: 20rem;
+}
+.input-text{
+    width: 100%;
+    border: none;
+    padding: 1.5rem;
+    border-radius: .5rem;
+}
+
+/*  ///////////////////////////////////////////////////////  */
+
+.footer{
+    background-color: var(--pimarioOscuro);
+    padding: 1rem 0;
+    margin-top: 10rem ;
+}
+.footer__texto{
+    text-align: center;
+    font-family: var(--fuentePrincipal);
+    font-size: 1.2rem;
+}

@@ -1,0 +1,593 @@
+
+/* ==========================================
+   VARIABLES GENERALES
+========================================== */
+
+:root {
+    --primario: #0A3871;
+    --secundario: #177EFC;
+    --complemento: #C0D3ED;
+    --botonesEspeciales: #D9DFE7;
+    --backColor: #F9F9FD;
+    --claro: #FFFFFF;
+
+    --borde: #DEE5ED;
+    --texto: #26374A;
+    --gris: #68788A;
+    --exito: #16803D;
+    --error: #B42318;
+}
+
+
+/* ==========================================
+   ESTILOS GENERALES
+========================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--backColor);
+    font-family: "Inter", Arial, Helvetica, sans-serif;
+    color: var(--texto);
+}
+
+button,
+input {
+    font-family: inherit;
+}
+
+button {
+    -webkit-tap-highlight-color: transparent;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+
+/* ==========================================
+   ENCABEZADO
+========================================== */
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 25px 5%;
+    border-bottom: 1px solid var(--borde);
+}
+
+.header img {
+    height: 48px;
+    width: auto;
+}
+
+.header span {
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    color: var(--primario);
+}
+
+
+/* ==========================================
+   CONTENEDOR PRINCIPAL
+========================================== */
+
+.jugando {
+    display: block;
+    width: calc(100% - 32px);
+    max-width: 1000px;
+    margin: 35px auto;
+    flex: 1;
+}
+
+.encabezado {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.encabezado h1 {
+    color: var(--secundario);
+    font-size: 2.7rem;
+    font-family: "Trebuchet MS", Verdana, sans-serif;
+    text-transform: uppercase;
+    font-weight: bold;
+    margin: 0 0 15px;
+}
+
+.encabezado p {
+    color: var(--gris);
+    line-height: 1.5;
+}
+
+#estado-biblioteca {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.biblioteca-disponible {
+    color: var(--exito) !important;
+}
+
+.biblioteca-vacia {
+    color: var(--error) !important;
+}
+
+
+/* ==========================================
+   TARJETAS DE ESTADISTICAS
+========================================== */
+
+.estadisticas {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.tarjeta {
+    min-width: 0;
+    background-color: var(--claro);
+    border: 1px solid var(--borde);
+    border-radius: 15px;
+    padding: 20px;
+}
+
+.tarjeta span {
+    display: block;
+    color: var(--gris);
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.tarjeta strong {
+    display: block;
+    font-size: 24px;
+    color: var(--primario);
+}
+
+.tarjeta p {
+    font-size: 13px;
+    color: var(--gris);
+}
+
+
+/* ==========================================
+   BARRA DE INTENTOS
+========================================== */
+
+progress {
+    width: 100%;
+    height: 8px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 10px;
+    overflow: hidden;
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+progress::-webkit-progress-bar {
+    background-color: #E3E7ED;
+}
+
+progress::-webkit-progress-value {
+    background-color: var(--primario);
+}
+
+progress::-moz-progress-bar {
+    background-color: var(--primario);
+}
+
+
+/* ==========================================
+   ESCENARIO CANVAS
+========================================== */
+
+.escenario {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--claro);
+    border: 1px solid var(--borde);
+    border-radius: 18px;
+    padding: 15px;
+}
+
+canvas {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+
+/* ==========================================
+   PALABRA SECRETA
+========================================== */
+
+.palabra-secreta {
+    margin: 30px 0 20px;
+}
+
+#palabra-oculta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+.letra-oculta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 35px;
+    height: 45px;
+    border-bottom: 3px solid var(--primario);
+    color: var(--primario);
+    font-size: 26px;
+    font-weight: bold;
+}
+
+
+/* ==========================================
+   BOTON DE PISTA
+========================================== */
+
+.pistas {
+    text-align: center;
+    margin: 20px 0;
+}
+
+.btn-pista {
+    padding: 12px 22px;
+    background-color: #EAF0F8;
+    color: var(--primario);
+    border: 1px solid #CDD9E8;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color .2s;
+}
+
+.btn-pista:not(:disabled):hover {
+    background-color: var(--complemento);
+}
+
+.btn-pista:disabled {
+    opacity: .5;
+    cursor: default;
+}
+
+#texto-pista {
+    color: var(--primario);
+    font-size: 14px;
+    font-weight: bold;
+    line-height: 1.5;
+}
+
+
+/* ==========================================
+   ABECEDARIO
+   ESTILO ORIGINAL DEL PROYECTO
+========================================== */
+
+.abecedario {
+    margin: 2rem 0;
+    justify-content: center;
+    text-align: center;
+    text-decoration: none;
+}
+
+#teclado {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+}
+
+.letra {
+    text-align: center;
+    display: inline-block;
+    background-color: var(--claro);
+    font-weight: bold;
+    color: var(--primario);
+
+    /* Bordes redondeados originales */
+
+    border-radius: 2.2rem;
+    padding: 1.1rem;
+
+    /* Borde azul original */
+
+    border: 2px solid var(--secundario);
+
+    min-width: 50px;
+    font-size: 1rem;
+    cursor: pointer;
+
+    transition:
+        transform .2s ease,
+        background-color .2s ease,
+        color .2s ease,
+        box-shadow .2s ease,
+        border-color .2s ease;
+}
+
+
+/* EFECTO HOVER ORIGINAL */
+
+.letra:not(:disabled):hover {
+    background-color: var(--primario);
+    color: var(--botonesEspeciales);
+    transform: scale(1.2);
+    border-color: var(--primario);
+
+    -webkit-box-shadow:
+        -2px -1px 19px 3px rgba(2, 57, 105, 1);
+
+    -moz-box-shadow:
+        -2px -1px 19px 3px rgba(2, 57, 105, 1);
+
+    box-shadow:
+        -2px -1px 19px 3px rgba(2, 57, 105, 1);
+
+    position: relative;
+    z-index: 1;
+}
+
+
+/* EFECTO AL PRESIONAR */
+
+.letra:not(:disabled):active {
+    transform: scale(.95);
+}
+
+
+/* LETRA CORRECTA */
+
+.letra.correcta {
+    background-color: #DDF3E5;
+    color: var(--exito);
+    border-color: #73B68B;
+    box-shadow: none;
+}
+
+
+/* LETRA INCORRECTA */
+
+.letra.incorrecta {
+    background-color: #FCE1E1;
+    color: var(--error);
+    border-color: #DB9898;
+    box-shadow: none;
+}
+
+
+/* LETRAS UTILIZADAS */
+
+.letra:disabled {
+    cursor: default;
+    transform: none;
+}
+
+
+/* LETRAS BLOQUEADAS AL FINALIZAR */
+
+.letra:disabled:not(.correcta):not(.incorrecta) {
+    opacity: .45;
+}
+
+
+/* ==========================================
+   RESULTADO DE LA PARTIDA
+========================================== */
+
+#resultado {
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+    font-weight: bold;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.resultado-exito {
+    background-color: #EAF7EE;
+    color: var(--exito);
+    border: 1px solid #B5DCC1;
+}
+
+.resultado-error {
+    background-color: #FDECEC;
+    color: var(--error);
+    border: 1px solid #F1BCBC;
+}
+
+
+/* ==========================================
+   BOTONES PRINCIPALES
+========================================== */
+
+.opciones {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 30px;
+    padding-top: 25px;
+    border-top: 1px solid var(--borde);
+}
+
+.btn-principal,
+.btn-secundario {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    flex: 1;
+    padding: 1.2rem 1rem;
+    border-radius: 1.2rem;
+    font-size: 14px;
+    font-weight: bold;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.btn-principal {
+    color: var(--claro);
+    background-color: var(--primario);
+    border: 1px solid var(--primario);
+}
+
+.btn-secundario {
+    color: var(--primario);
+    background-color: var(--botonesEspeciales);
+    border: 1px solid var(--primario);
+}
+
+.btn-principal:hover {
+    background-color: var(--secundario);
+    border-color: var(--secundario);
+}
+
+.btn-secundario:hover {
+    background-color: var(--complemento);
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid var(--secundario);
+    outline-offset: 4px;
+}
+
+
+/* ==========================================
+   BIBLIOTECA VACIA
+========================================== */
+
+#sin-palabras {
+    text-align: center;
+    padding: 35px 20px;
+}
+
+#sin-palabras h2 {
+    color: var(--primario);
+}
+
+#sin-palabras p {
+    line-height: 1.6;
+}
+
+#sin-palabras .btn-principal,
+#sin-palabras .btn-secundario {
+    margin: 15px 5px 0;
+}
+
+
+/* ==========================================
+   PIE DE PAGINA
+========================================== */
+
+.footer {
+    padding: 25px;
+    text-align: center;
+    color: var(--gris);
+    font-size: 13px;
+}
+
+
+/* ==========================================
+   DISEÑO RESPONSIVE
+========================================== */
+
+@media (max-width: 600px) {
+
+    .jugando {
+        margin: 25px auto;
+    }
+
+    .encabezado h1 {
+        font-size: 1.8rem;
+    }
+
+    .estadisticas {
+        gap: 10px;
+    }
+
+    .tarjeta {
+        padding: 15px;
+    }
+
+    .tarjeta strong {
+        font-size: 18px;
+    }
+
+    .escenario {
+        padding: 10px;
+    }
+
+    .abecedario {
+        margin: 1.5rem 0;
+    }
+
+    #teclado {
+        gap: 5px;
+    }
+
+    .letra {
+        padding: .75rem;
+        min-width: 42px;
+        min-height: 44px;
+        font-size: 14px;
+    }
+
+    .letra-oculta {
+        width: 25px;
+        height: 35px;
+        font-size: 20px;
+    }
+
+    .opciones {
+        flex-direction: column;
+    }
+
+    .header span {
+        font-size: 10px;
+    }
+
+    #sin-palabras .btn-principal,
+    #sin-palabras .btn-secundario {
+        display: flex;
+        margin: 12px 0;
+    }
+
+}
+
+
+/* ==========================================
+   ACCESIBILIDAD DE MOVIMIENTO
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .letra,
+    .btn-principal,
+    .btn-secundario,
+    .btn-pista {
+        transition: none;
+    }
+
+    .letra:not(:disabled):hover,
+    .letra:not(:disabled):active {
+        transform: none;
+    }
+
+}

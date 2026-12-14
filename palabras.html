@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="/normalize.css">
+    <link rel="stylesheet" href="/palabras.css">
+    <link rel="shortcut icon" href="favicon.png">
+
+    <title>Mis palabras | Juego del ahorcado</title>
+
+    <script src="/scriptpalabras.js" defer></script>
+</head>
+
+<body>
+
+    <header class="header">
+        <a href="/index.html">
+            <img src="/imagenes/Logo.png" alt="Logo de Alura">
+        </a>
+
+        <span class="header-titulo">JUEGO DEL AHORCADO</span>
+    </header>
+
+    <main class="administrador">
+
+        <section class="encabezado">
+            <h1>Mis palabras</h1>
+            <p>Personaliza tu próxima partida.</p>
+        </section>
+
+        <section class="tarjeta">
+
+            <h2>Agregar nueva palabra</h2>
+
+            <form id="formulario-palabras">
+
+                <label for="nueva-palabra">Nueva palabra</label>
+
+                <div class="grupo-entrada">
+
+                    <input
+                        type="text"
+                        id="nueva-palabra"
+                        placeholder="Escribe una palabra"
+                        maxlength="30"
+                        autocomplete="off"
+                        spellcheck="false"
+                        required
+                    >
+
+                    <button type="submit" class="btn-principal">
+                        + Guardar
+                    </button>
+
+                </div>
+
+                <p class="ayuda">
+                    Utiliza entre 2 y 30 letras.
+                    No se permiten números ni espacios.
+                </p>
+
+                <p id="mensaje" role="status" aria-live="polite"></p>
+
+            </form>
+
+        </section>
+
+        <section class="estadisticas">
+
+            <article class="tarjeta estadistica">
+                <span>Palabras registradas</span>
+                <strong id="contador">0</strong>
+            </article>
+
+            <article class="tarjeta estadistica">
+                <span>Almacenamiento</span>
+                <strong>Local</strong>
+            </article>
+
+        </section>
+
+        <section class="biblioteca">
+
+            <div class="biblioteca-encabezado">
+                <h2>Biblioteca de palabras</h2>
+                <span id="total-palabras">0 palabras</span>
+            </div>
+
+            <div id="lista-palabras"></div>
+
+            <div id="estado-vacio" class="estado-vacio">
+                <h3>No hay palabras registradas</h3>
+                <p>Agrega tu primera palabra para comenzar.</p>
+            </div>
+
+        </section>
+
+        <section class="acciones">
+
+            <a href="/index.html" class="btn-secundario">
+                Volver al inicio
+            </a>
+
+            <a href="/jugando.html" class="btn-principal">
+                Iniciar juego
+            </a>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>© Copyright ↁ 2022</p>
+    </footer>
+
+</body>
+
+</html>

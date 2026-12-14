@@ -1,0 +1,197 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="./normalize.css">
+    <link rel="stylesheet" href="./jugando.css">
+    <link rel="shortcut icon" href="./favicon.png">
+
+    <title>JUGANDO AL AHORCADO</title>
+
+    <script src="./scriptjugando.js" defer></script>
+
+</head>
+
+<body>
+
+    <header class="header">
+
+        <a href="./index.html">
+            <img src="./imagenes/Logo.png" alt="Logo de Alura">
+        </a>
+
+        <span>JUEGO DEL AHORCADO</span>
+
+    </header>
+
+    <main class="jugando">
+
+        <!-- ENCABEZADO -->
+
+        <section class="encabezado">
+
+            <h1>¡Elige sabiamente!</h1>
+
+            <p id="estado-biblioteca"></p>
+
+            <p>Descubre la palabra secreta.</p>
+
+        </section>
+
+        <!-- BIBLIOTECA VACIA -->
+
+        <section id="sin-palabras" class="tarjeta" hidden>
+
+            <h2 id="titulo-sin-palabras">
+                No hay palabras registradas
+            </h2>
+
+            <p id="mensaje-sin-palabras">
+                Agrega palabras antes de comenzar a jugar.
+            </p>
+
+            <a href="./palabras.html" class="btn-principal">
+                Agregar palabras
+            </a>
+
+            <a href="./index.html" class="btn-secundario">
+                Volver al inicio
+            </a>
+
+        </section>
+
+        <!-- AREA DEL JUEGO -->
+
+        <div id="area-juego" hidden>
+
+            <!-- ESTADISTICAS -->
+
+            <section class="estadisticas">
+
+                <article class="tarjeta">
+
+                    <span>Intentos restantes</span>
+
+                    <strong id="intentos">6 / 6</strong>
+
+                    <progress
+                        id="progreso"
+                        value="6"
+                        max="6"
+                        aria-label="Intentos restantes">
+                    </progress>
+
+                </article>
+
+                <article class="tarjeta">
+
+                    <span>Estado de la partida</span>
+
+                    <strong id="estado-partida">
+                        En progreso
+                    </strong>
+
+                    <p id="errores">0 errores cometidos</p>
+
+                </article>
+
+            </section>
+
+            <!-- DIBUJO CANVAS -->
+
+            <section class="escenario">
+
+                <canvas
+                    id="ahorcado"
+                    width="500"
+                    height="300"
+                    role="img"
+                    aria-label="Dibujo del ahorcado">
+                </canvas>
+
+            </section>
+
+            <!-- PALABRA SECRETA -->
+
+            <section class="palabra-secreta">
+
+                <div id="palabra-oculta"></div>
+
+            </section>
+
+            <!-- PISTA -->
+
+            <section class="pistas">
+
+                <button
+                    type="button"
+                    id="btn-pista"
+                    class="btn-pista">
+
+                    Mostrar pista
+
+                </button>
+
+                <p id="texto-pista" role="status" hidden></p>
+
+            </section>
+
+            <!-- ABECEDARIO -->
+
+            <section class="abecedario">
+
+                <div id="teclado"></div>
+
+            </section>
+
+            <!-- RESULTADO -->
+
+            <section
+                id="resultado"
+                role="status"
+                aria-live="polite"
+                hidden>
+            </section>
+
+            <!-- OPCIONES -->
+
+            <section class="opciones">
+
+                <button
+                    type="button"
+                    id="nuevo-juego"
+                    class="btn-principal">
+
+                    Nuevo juego
+
+                </button>
+
+                <a
+                    href="./index.html"
+                    class="btn-secundario">
+
+                    Desistir
+
+                </a>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <footer class="footer">
+
+        <p>© Copyright ↁ 2022</p>
+
+    </footer>
+
+</body>
+
+</html>
